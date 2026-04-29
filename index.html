@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Conversor de Temperatura</title>
+</head>
+<body style="font-family: Arial; text-align:center; margin-top:50px;">
+
+    <h2>🌡️ Conversor de Temperatura</h2>
+
+    <input type="number" id="temp" placeholder="Digite a temperatura"><br><br>
+
+    <select id="tipo">
+        <option value="C-F">Celsius → Fahrenheit</option>
+        <option value="F-K">Fahrenheit → Kelvin</option>
+        <option value="K-C">Kelvin → Celsius</option>
+    </select><br><br>
+
+    <button onclick="converter()">Converter</button>
+
+    <h3 id="resultado"></h3>
+
+    <script>
+        function converter() {
+            let temp = parseFloat(document.getElementById("temp").value);
+            let tipo = document.getElementById("tipo").value;
+            let resultado;
+
+            if (tipo === "C-F") {
+                resultado = (temp * 9/5) + 32;
+                document.getElementById("resultado").innerText = resultado.toFixed(2) + " °F";
+            } 
+            else if (tipo === "F-K") {
+                resultado = (temp - 32) * 5/9 + 273.15;
+                document.getElementById("resultado").innerText = resultado.toFixed(2) + " K";
+            } 
+            else if (tipo === "K-C") {
+                resultado = temp - 273.15;
+                document.getElementById("resultado").innerText = resultado.toFixed(2) + " °C";
+            }
+        }
+    </script>
+
+</body>
+</html>
